@@ -97,7 +97,7 @@ docker run -d \
     -v mysql-data:/var/lib/mysql \
     --network=twotier \
     -e MYSQL_DATABASE=mydb \
-    -e MYSQL_ROOT_PASSWORD=admin \
+    -e MYSQL_ROOT_PASSWORD="$MYSQL_ROOT_PASSWORD" \
     -p 3306:3306 \
     mysql:5.7
 
@@ -108,8 +108,8 @@ docker run -d \
     --name flaskapp \
     --network=twotier \
     -e MYSQL_HOST=mysql \
-    -e MYSQL_USER=root \
-    -e MYSQL_PASSWORD=admin \
+    -e MYSQL_USER="$MYSQL_USER" \
+    -e MYSQL_PASSWORD="$MYSQL_PASSWORD" \
     -e MYSQL_DB=mydb \
     -p 5000:5000 \
     flaskapp:latest
@@ -128,3 +128,6 @@ docker run -d \
 
 ```
 
+## Local database credentials
+
+Copy `.env.example` to `.env`. Set `MYSQL_ROOT_PASSWORD`, `MYSQL_USER`, `MYSQL_PASSWORD` with local values. Use a dedicated application account and distinct root and application passwords. Start with `docker compose config --quiet` and `docker compose up -d`. Existing MySQL volumes retain their configured users and passwords. Create or rotate the matching account before switching an existing installation.
